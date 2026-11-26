@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:background="#FFFFFF"
+    android:gravity="center_horizontal">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="5dp"
+        android:layout_marginBottom="20dp">
+
+        <!-- 1. زر العودة إلى الخلف (موضع في أقصى اليسار) -->
+        <ImageButton
+            android:id="@+id/btn_back_to_home"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@android:drawable/ic_menu_revert"
+            android:tint="#5C4DB1" /> <!-- لونه بنفسجي متناسق مع تصميمك -->
+
+        <!-- 2. عنوان الصفحة (موضع في المنتصف تماماً) -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:text="Profile"
+            android:textColor="#000000"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+    </RelativeLayout>
+
+    <androidx.cardview.widget.CardView
+        android:layout_width="120dp"
+        android:layout_height="120dp"
+        app:cardCornerRadius="60dp"
+        app:cardBackgroundColor="#CCCCCC"
+        android:layout_marginBottom="16dp">
+
+        <ImageView
+            android:id="@+id/imgProfile"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            android:src="@drawable/img"
+            />
+    </androidx.cardview.widget.CardView>
+
+    <TextView
+        android:id="@+id/tvName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Mohammed"
+        android:textColor="#000000"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="4dp"/>
+
+    <TextView
+        android:id="@+id/tvEmail"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="malazzazy@smail.ucas.edu.ps"
+        android:textColor="#000000"
+        android:textSize="14sp"
+        android:layout_marginBottom="25dp"/>
+
+    <!-- التعديل الأول: الكلية والتخصص (وعدلت الـ ID لـ tvFaculty) -->
+    <TextView
+        android:id="@+id/tvFaculty"
+        android:layout_width="match_parent"
+        android:layout_height="45dp"
+        android:background="#CBD5E1"
+        android:text="Faculty of Medicine, UCAS"
+        android:textColor="#334155"
+        android:gravity="center_vertical"
+        android:paddingLeft="12dp"
+        android:textSize="15sp"
+        android:layout_marginBottom="20dp"
+        android:clickable="true"
+        android:focusable="true"/>
+
+    <!-- التعديل الثاني: المستوى الدراسي والتخصص (وعدلت الـ ID لـ tvStudentLevel) -->
+    <TextView
+        android:id="@+id/tvStudentLevel"
+        android:layout_width="match_parent"
+        android:layout_height="45dp"
+        android:background="#CBD5E1"
+        android:text="Medical Student - Level 2"
+        android:textColor="#334155"
+        android:gravity="center_vertical"
+        android:paddingLeft="12dp"
+        android:textSize="15sp"
+        android:layout_marginBottom="40dp"
+        android:clickable="true"
+        android:focusable="true"/>
+
+    <Button
+        android:id="@+id/btnEdit"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:text="Edit"
+        android:textSize="16sp"
+        android:textColor="#FFFFFF"
+        android:backgroundTint="#5C4DB1"
+        android:layout_marginBottom="20dp"/>
+
+    <!-- تنويه بسيط: عدلت النص هنا عشان يطابق التعديل الجديد -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="tap faculty → opens University Map\ntap level → opens academic portal"
+        android:textColor="#AAAAAA"
+        android:textSize="20sp"
+        android:gravity="center" />
+
+</LinearLayout>

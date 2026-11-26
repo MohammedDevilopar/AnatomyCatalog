@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- الحاوية الأساسية الكبرى للشاشة -->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F8FAFC"
+    tools:context=".DetailsActivity">
+
+    <!-- 1. الأزرار العلوية والعنوان (ثابتة في الأعلى مثل البنكرياس) -->
+    <ImageButton
+        android:id="@+id/btnBackToResult"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:src="@android:drawable/ic_menu_revert"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginTop="16dp"
+        android:layout_marginLeft="16dp"
+        android:contentDescription="Back" />
+
+
+
+    <TextView
+        android:id="@+id/tvOrganName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Liver Interactive Hub"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:textColor="#A52A2A"
+        android:layout_marginTop="12dp"
+        app:layout_constraintTop_toBottomOf="@id/btnBackToResult"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginLeft="20dp" />
+
+    <!-- 2. حاوية التمرير الذكية (تبدأ من تحت العنوان وتنتهي بآخر الشاشة) -->
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="12dp"
+        android:fillViewport="true"
+        app:layout_constraintTop_toBottomOf="@id/tvOrganName"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- الحاوية الداخلية للعناصر المتحركة -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="32dp">
+
+            <!-- حاوية الصورة والنقاط الزرقاء التفاعلية -->
+            <FrameLayout
+                android:id="@+id/imageContainer"
+                android:layout_width="match_parent"
+                android:layout_height="280dp"
+                android:layout_marginHorizontal="20dp"
+                android:background="#FFFFFF"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <ImageView
+                    android:id="@+id/ivOrganDetailedImage"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:src="@drawable/liver"
+                    android:scaleType="fitCenter" />
+                <Button
+                    android:id="@+id/pinRightLobe"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_gravity="center"
+                    android:layout_marginLeft="60dp"
+                    android:layout_marginTop="-40dp" />
+
+                <Button
+                    android:id="@+id/pinLeftLobe"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_gravity="center"
+                    android:layout_marginLeft="-80dp"
+                    android:layout_marginTop="-60dp" />
+
+                <Button
+                    android:id="@+id/pinPortalVein"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_gravity="center"
+                    android:layout_marginLeft="-20dp"
+                    android:layout_marginTop="-10dp" />
+
+
+                <Button
+                    android:id="@+id/pinGallbladder"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_gravity="center"
+                    android:layout_marginLeft="-40dp"
+                    android:layout_marginTop="50dp" />
+
+            </FrameLayout>
+
+            <!-- النص الإرشادي -->
+            <TextView
+                android:id="@+id/tvInterctiveInstruction"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:layout_marginHorizontal="20dp"
+                android:text="Click on the liver's blue dots to explore the anatomy"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="#A52A2A"
+                android:gravity="center"
+                app:layout_constraintTop_toBottomOf="@id/imageContainer" />
+
+            <!-- صندوق المعلومات البنفسجي -->
+            <TextView
+                android:id="@+id/information"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:layout_marginHorizontal="20dp"
+                android:background="#FFFFFF"
+                android:elevation="2dp"
+                android:gravity="center"
+                android:padding="20dp"
+                android:text="information"
+                android:textColor="#8A2BE2"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                app:layout_constraintTop_toBottomOf="@id/tvInterctiveInstruction" />
+
+            <!-- زر فيديو اليوتيوب الأحمر -->
+            <Button
+                android:id="@+id/btnYoutubeLiver"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="16dp"
+                android:text="🎥 Click here to explore more on YouTube"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:backgroundTint="#A91515"
+                android:textColor="#FFFFFF"
+                app:layout_constraintTop_toBottomOf="@id/information" />
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardNotesSection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                app:layout_constraintTop_toBottomOf="@id/btnYoutubeLiver">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="الملاحظات الطبية (Medical Notes)"
+                        android:textStyle="bold"
+                        android:textColor="#0F172A"
+                        android:textSize="16sp"
+                        android:gravity="end" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="100dp"
+                        android:orientation="horizontal"
+                        android:background="@android:drawable/edit_text"
+                        android:padding="5dp"
+                        android:gravity="top">
+
+                        <!-- حقل كتابة الملاحظة بدون حدود خلفية لكي يندمج بالكامل -->
+                        <EditText
+                            android:id="@+id/etNoteText"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:hint="Write your medical notes about  here.."
+                            android:gravity="top|left"
+                            android:layout_marginTop="5dp"
+                            android:background="@null"
+                            android:padding="5dp"
+                            android:textSize="14sp" />
+                        <!-- زر الكاميرا السحري داخل الصندوق الأبيض على اليسار -->
+                        <ImageButton
+                            android:id="@+id/btnScanTextDD"
+                            android:layout_width="25dp"
+                            android:layout_height="40dp"
+                            android:src="@drawable/img_5"
+                            android:scaleType="fitCenter"
+                            android:layout_marginEnd="5dp"
+                            android:background="?attr/selectableItemBackgroundBorderless"
+                            />
+
+
+                    </LinearLayout>
+
+
+                    <Button
+                        android:id="@+id/btnSaveNote"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Save Note"
+                        android:textSize="14sp"
+                        android:backgroundTint="#0284C7"
+                        android:layout_marginTop="12dp"/>
+
+                    <Button
+                        android:id="@+id/btnViewNotesVV"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="View Liver Notes"
+                        android:textSize="14sp"
+                        android:backgroundTint="#A91515"
+                        android:layout_marginTop="8dp"/>
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
